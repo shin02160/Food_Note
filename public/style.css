@@ -385,6 +385,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   #recordsPanel > #stats { margin: 4px 0 14px; }
 }
 
+/* 테마 토글 버튼 */
+#themeToggle{font-size:18px;padding:6px 10px;border-radius:20px;line-height:1;min-width:36px}
+
 /* ============================================
    DARK MODE — Place Notes v2.1
    모든 색상 토큰 + 카테고리 색상 재정의
