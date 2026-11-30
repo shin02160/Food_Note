@@ -374,3 +374,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     box-shadow: none;
   }
 }
+
+#login:not([open]) { display: none; }
+#login[open] { margin: auto; }
+#login::backdrop { background: rgb(30 24 36 / 45%); }
+#login h2 { margin-top: 0; }
+.login-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.login-actions button { min-height: 44px; }
+@media (max-width: 600px) {
+  #recordsPanel > #stats { margin: 4px 0 14px; }
+}
