@@ -7,10 +7,14 @@ export function createArchiveViews({ $, el, photo, badge, detail, tab, gallery, 
   const panel=(title,description,root)=>{root.replaceChildren(el('h2',title),el('p',description,'meta'));return root;};
   const section=(title,cls='archive-card')=>{const box=el('section',null,cls);box.append(el('h3',title));return box;};
   const grid=()=>el('div',null,'archive-grid');
-  function visitRow(visit,places,privateView) {
+  function visitRow(visit,places,privateView,{showPhoto=true,priority=false}={}) {
     const row=el('article',null,'archive-visit'), place=visitPlace(visit,places);
     row.append(el('time',dayStamp(visit.date),'date-stamp'));
-    if(visit.photos?.length)row.append(photo(visit));
+    if(showPhoto&&visit.photos?.length){
+      const media=el('div',null,'archive-visit-media');
+      media.append(photo(visit,0,{priority}));
+      row.append(media);
+    }
     const text=el('div'), snapshot=visit.snapshot||visit;
     text.append(el('h3',(snapshot.name||visit.name||'상호명 미기록').replaceAll('_',' ')),el('p',[snapshot.region,snapshot.area,visitUsage(visit)].filter(Boolean).join(' · '),'meta'));
     if(visit.menu||visit.purchases)text.append(el('p',[visit.menu,visit.purchases].filter(Boolean).join(' · ')));
@@ -49,10 +53,10 @@ export function createArchiveViews({ $, el, photo, badge, detail, tab, gallery, 
     const columns=el('div',null,'home-columns'), main=el('div'), side=el('div');
     if(latest){
       const feature=section('가장 최근 방문','archive-card editorial-feature');
-      feature.append(visitRow(latest,places,privateView));main.append(feature);
+      feature.append(visitRow(latest,places,privateView,{priority:!$('archive').hidden}));main.append(feature);
     }
     const recent=section('최근 방문 기록');
-    for(const visit of facts.visits.filter(visit=>visit.date).slice(0,5))recent.append(visitRow(visit,places,privateView));
+    for(const visit of facts.visits.filter(visit=>visit.date).slice(0,5))recent.append(visitRow(visit,places,privateView,{showPhoto:visit.id!==latest?.id}));
     if(!latest)recent.append(el('p','날짜가 기록된 방문이 없어요.'));
     recent.append(button('전체 방문 기록',()=>tab('visits')));main.append(recent);
     const explore=section('나의 컬렉션');

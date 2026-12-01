@@ -540,7 +540,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 #collectionResult button { margin-block: 4px; }
 @media (min-width: 768px) {
   .home-columns { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 18px; }
-  .archive-visit:has(img) { grid-template-columns: 105px minmax(0,1fr); }
+  .archive-visit:has(.archive-visit-media) { grid-template-columns: 105px minmax(0,1fr); }
   .archive-visit .date-stamp { grid-column: 1/-1; }
 }
 @media (min-width: 1024px) {
@@ -617,3 +617,19 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html { overflow: hidden; overscroll-behavior: none; }
   #appScroll { overscroll-behavior-y: contain; }
 }
+
+.archive-visit-media {
+  aspect-ratio: 4 / 3;
+  max-height: 240px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--paper);
+}
+.archive-visit-media > :is(.photo,.placeholder) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+}
+.archive-visit-media > .placeholder { display: grid; place-items: center; }
