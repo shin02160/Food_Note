@@ -16,19 +16,12 @@ export function createArchiveViews({ $, el, photo, badge, detail, tab, gallery, 
     if(visit.menu||visit.purchases)text.append(el('p',[visit.menu,visit.purchases].filter(Boolean).join(' · ')));
     if(visit.revisit)text.append(badge(visit.revisit));
     if(privateView&&visit.review)text.append(el('p',visit.review,'full-text'));
-    if(privateView){
-      for(const [label,ids] of [['연결된 여행 기록',visit.tripIds],['연결된 일상 기록',visit.diaryIds]]){
-        for(const id of ids||[]){
-          if(!/^[0-9a-f-]{32,36}$/i.test(id))continue;
-          const a=el('a',label,'map-link');a.href='https://www.notion.so/'+id.replaceAll('-','');a.target='_blank';a.rel='noopener noreferrer';
-          text.append(a);
-        }
-      }
-    }
     if(place){
       const opener=button('방문 상세',()=>detail({...place,id:visit.id},opener));
       opener.dataset.placeId=visit.id;
-      text.append(opener,button('장소 보기',()=>detail(place)));
+      const actions=el('div',null,'visit-actions');
+      actions.append(opener,button('장소 보기',()=>detail(place)));
+      text.append(actions);
     }
     row.append(text);return row;
   }
@@ -43,8 +36,8 @@ export function createArchiveViews({ $, el, photo, badge, detail, tab, gallery, 
     for(let i=1;i<=length;i++){
       const date=month+'-'+String(i).padStart(2,'0'),count=counts.get(date);
       if(!count){cal.append(el('span',i));continue;}
-      const b=button(i+' · '+count,()=>onDay(date));
-      b.setAttribute('aria-label',date+' 방문 '+count+'건');
+      const b=button(i,()=>onDay(date));
+      b.setAttribute('aria-label',date+' 방문 기록 보기');
       cal.append(b);
     }
     const box=el('div');box.append(nav,cal);return box;
@@ -63,9 +56,11 @@ export function createArchiveViews({ $, el, photo, badge, detail, tab, gallery, 
     if(!latest)recent.append(el('p','날짜가 기록된 방문이 없어요.'));
     recent.append(button('전체 방문 기록',()=>tab('visits')));main.append(recent);
     const explore=section('나의 컬렉션');
-    for(const item of collections(places,records).slice(0,3))explore.append(button(item.label,()=>{collection=item.id;tab('collections');}));
+    const shortcuts=el('div',null,'collection-shortcuts');
+    explore.append(shortcuts);
+    for(const item of collections(places,records).slice(0,3))shortcuts.append(button(item.label,()=>{collection=item.id;tab('collections');}));
     const rediscover=facts.positivePlaces.filter(place=>place.date).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id))[0];
-    if(rediscover)explore.append(button('다시 발견 · '+rediscover.name,()=>detail(rediscover)),el('p','또 갈래 평가 장소 중 최근 방문일이 가장 오래된 장소','meta'));
+    if(rediscover){shortcuts.append(button('다시 발견 · '+rediscover.name,()=>detail(rediscover)));explore.append(el('p','또 갈래 평가 장소 중 최근 방문일이 가장 오래된 장소','meta'));}
     main.append(explore);
     const metrics=section(partial?'조회된 기록 요약 · 일부 조회 실패':'아카이브 요약');
     const tiles=grid();
@@ -118,8 +113,12 @@ export function createArchiveViews({ $, el, photo, badge, detail, tab, gallery, 
     const root=panel('컬렉션','장소와 방문 기록을 조건별로 모아 봅니다.', $('collectionsPanel'));
     const items=collections(places,records), tiles=grid();
     for(const item of items){
-      const card=section(item.label), entries=item.visits||item.places;
-      if(item.places?.[0]?.cover)card.append(photo({...item.places[0],photos:[item.places[0].cover]}));
+      const card=section(item.label,'archive-card collection-card'), entries=item.visits||item.places;
+      const cover=item.places?.[0]?.cover;
+      const media=el('div',null,'collection-media');
+      if(cover)media.append(photo({...item.places[0],photos:[cover]}));
+      else{media.setAttribute('aria-hidden','true');media.textContent='사진 없음';}
+      card.append(media);
       card.append(el('p',item.rule,'meta'),button(entries.length+(item.visits?'건 보기':'곳 보기'),()=>{collection=item.id;showCollections(records,places,privateView);$('collectionResult').focus();}));
       tiles.append(card);
     }

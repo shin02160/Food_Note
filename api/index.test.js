@@ -103,7 +103,8 @@ test('public archive hides private data while an authenticated private view can 
   assert.equal(login.statusCode,200);
   const authenticated=await call('records',undefined,login.headers['Set-Cookie'].split(';')[0]);
   assert.deepEqual(authenticated.payload.places.map(p=>p.id),['visited','unvisited']);
-  assert.deepEqual(authenticated.payload.places[0].travelIds,['trip']);
+  assert.equal(authenticated.payload.places[0].travelIds,undefined);
+  for(const key of ['tripIds','diaryIds'])assert.equal(authenticated.payload.records[0][key],undefined);
   assert.equal(authenticated.payload.wishes[0].name,'Private wish');
   assert.equal(authenticated.payload.records[0].review,'Private review');
   const newShare=await call('share',{ids:['visited']});
