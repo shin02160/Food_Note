@@ -396,17 +396,17 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    /* 기본 팔레트 */
-    --paper: #1A1620;
-    --ink:   #EDE9F0;
-    --muted: #9B93A5;
-    --line:  #352F3C;
-    --green: #B39DCC;
-    --cream: #2A2033;
-    --white: #221F26;
-    --rose:  #3A2630;
-    --pink:  #3A2630;
-    --lavender: #2A2538;
+    /* 기본 팔레트 — 보라 계열 다크 */
+    --paper: #16131C;   /* 최외곽 배경: 짙은 보라-검정 */
+    --ink:   #EDE8F5;   /* 본문 텍스트: 연보라 흰색 */
+    --muted: #9890A8;   /* 보조 텍스트: 중간 보라-회 */
+    --line:  #2E2840;   /* 경계선: 보라빛 어두운 선 */
+    --green: #BBA8DC;   /* 액센트(보라): 밝은 라벤더 */
+    --cream: #231E30;   /* 서피스: 카드보다 살짝 밝은 보라 */
+    --white: #1E1929;   /* 카드 배경: 보라 계열 어두운 색 */
+    --rose:  #3A2535;
+    --pink:  #3A2535;
+    --lavender: #2A2240;
   }
 
 <<<<<<< HEAD
@@ -431,7 +431,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 >>>>>>> 84cf167 (style: 다크 모드 지원 추가 (Place Notes v2.1))
   :root:not([data-theme="light"]) header { background: var(--paper) }
-  :root:not([data-theme="light"]) .detail-top { background: #1A1620F5 }
+  :root:not([data-theme="light"]) .detail-top { background: #16131CF5 }
   :root:not([data-theme="light"]) .detail-active { background: var(--paper) }
 
 <<<<<<< HEAD
@@ -442,28 +442,28 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   :root:not([data-theme="light"]) .list .card,
   :root:not([data-theme="light"]) .list .card:nth-child(even) { background: var(--white); border-color: var(--line) }
   :root:not([data-theme="light"]) .record-link:hover,
-  :root:not([data-theme="light"]) .gallery-tile:hover { background: #2A2538 }
+  :root:not([data-theme="light"]) .gallery-tile:hover { background: #2A2240 }
 
 <<<<<<< HEAD
 =======
   /* 통계 타일 */
 >>>>>>> 84cf167 (style: 다크 모드 지원 추가 (Place Notes v2.1))
-  :root:not([data-theme="light"]) .stat { background: rgba(255,255,255,0.05) }
-  :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+2) { background: #3A2630 }
-  :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+3) { background: #202E28 }
-  :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+4) { background: #3A3020 }
+  :root:not([data-theme="light"]) .stat { background: #2A2340 }  /* 보라빛 타일 */
+  :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+2) { background: #37253A }
+  :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+3) { background: #1E2E32 }
+  :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+4) { background: #332E1C }
 
 <<<<<<< HEAD
 =======
   /* 바 차트 */
 >>>>>>> 84cf167 (style: 다크 모드 지원 추가 (Place Notes v2.1))
-  :root:not([data-theme="light"]) .bar-track { background: #2E2838 }
-  :root:not([data-theme="light"]) .bar-fill.pastel-0 { background: #7B6AA0 }
-  :root:not([data-theme="light"]) .bar-fill.pastel-1 { background: #A07080 }
-  :root:not([data-theme="light"]) .bar-fill.pastel-2 { background: #608878 }
-  :root:not([data-theme="light"]) .bar-fill.pastel-3 { background: #608098 }
-  :root:not([data-theme="light"]) .bar-fill.pastel-4 { background: #907848 }
-  :root:not([data-theme="light"]) .bar-fill.pastel-5 { background: #907068 }
+  :root:not([data-theme="light"]) .bar-track { background: #2A2340 }
+  :root:not([data-theme="light"]) .bar-fill.pastel-0 { background: #8B72B8 }
+  :root:not([data-theme="light"]) .bar-fill.pastel-1 { background: #B07888 }
+  :root:not([data-theme="light"]) .bar-fill.pastel-2 { background: #609880 }
+  :root:not([data-theme="light"]) .bar-fill.pastel-3 { background: #6090A8 }
+  :root:not([data-theme="light"]) .bar-fill.pastel-4 { background: #A08848 }
+  :root:not([data-theme="light"]) .bar-fill.pastel-5 { background: #A07878 }
 
 <<<<<<< HEAD
 =======
@@ -527,14 +527,14 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 >>>>>>> 84cf167 (style: 다크 모드 지원 추가 (Place Notes v2.1))
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #1A1620;
-  --ink:   #EDE9F0;
-  --muted: #9B93A5;
-  --line:  #352F3C;
-  --green: #B39DCC;
-  --cream: #2A2033;
-  --white: #221F26;
-  --rose:  #3A2630;
-  --pink:  #3A2630;
-  --lavender: #2A2538;
+  --paper: #16131C;
+  --ink:   #EDE8F5;
+  --muted: #9890A8;
+  --line:  #2E2840;
+  --green: #BBA8DC;
+  --cream: #231E30;
+  --white: #1E1929;
+  --rose:  #3A2535;
+  --pink:  #3A2535;
+  --lavender: #2A2240;
 }
