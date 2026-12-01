@@ -97,7 +97,7 @@ if(r.cover){const cover=el('div',null,'detail-cover');cover.append(photo({...r,p
 if(brand&&r.branchCount>1)hero.append(el('p',r.branchCount+'개 등록 지점 · '+r.visitedBranchCount+'개 이용 지점','visit-summary'));
 hero.append(el('p',r.visitCount?'총 '+r.visitCount+'회 이용 · 최근 '+(r.date||'미기록'):'아직 방문하지 않았어요.','visit-summary'));
 const statusRow=el('div',null,'row-tags detail-status-chips');
-statusRow.append(visitStatusChip(r));if(r.revisit){const rating=revisitChip(r.revisit);rating.prepend(document.createTextNode('대표 평가 · '));statusRow.append(rating);}
+statusRow.append(visitStatusChip(r));if(r.revisit){const rating=revisitChip(r.revisit);rating.prepend(el('span','대표 평가'));statusRow.append(rating);}
 if(r.wishlist)statusRow.append(el('span','위시리스트','tag'));
 const operating=operatingBadge(brand&&r.branches.length===1?r.branches[0]:r);if(operating){operating.textContent+=' · '+(r.operatingStatusCheckedAt?r.operatingStatusCheckedAt+' 확인':'확인일 미기록');statusRow.append(operating);}
 hero.append(statusRow);c.append(hero);document.title=r.name+' · Place Notes';
@@ -229,14 +229,14 @@ function placeCard(place,{visit,count=place.visitCount,matchDate,scoped=false,ex
   if(!scoped&&matchDate&&place.date&&matchDate!==place.date)content.append(el('div','최근 방문 '+place.date,'meta'));
   if(extraMatches)content.append(el('div','일치 방문 '+(extraMatches+1)+'회','meta'));
   const tags=el('div',null,'row-tags');
-  tags.append(el('span',scoped?'조건 내 이용 '+count+'회':count?'이용 '+count+'회':place.status||'미방문','visit-count'));
-  if(scoped&&count!==place.visitCount)tags.append(el('span','전체 이용 '+place.visitCount+'회','meta'));
+  if(scoped||count)tags.append(el('span',scoped?'조건 내 이용 '+count+'회':'이용 '+count+'회','visit-count'));
+  if(scoped&&count!==place.visitCount)tags.append(el('span','전체 이용 '+place.visitCount+'회','visit-count'));
   if(place.branches)tags.append(el('span',place.branchCount+'개 지점','type-tag'));
   if(place.placeType)tags.append(el('span',place.placeType,'type-tag'));
   if(!shared){
     const single=place.branches?.length===1?place.branches[0]:place.branches?null:place;
     if(single){tags.append(visitStatusChip(single),revisitChip(single.revisit));const status=operatingBadge(single);if(status)tags.append(status);}
-    else{const closed=place.branches.filter(branch=>branch.operatingStatus==='closed').length;const paused=place.branches.filter(branch=>branch.operatingStatus==='temporarilyClosed').length;if(closed)tags.append(el('span','폐업 '+closed+'곳','tag operating-status'));if(paused)tags.append(el('span','휴업 '+paused+'곳','tag operating-status'));}
+    else{if(!count)tags.append(visitStatusChip(place));const closed=place.branches.filter(branch=>branch.operatingStatus==='closed').length;const paused=place.branches.filter(branch=>branch.operatingStatus==='temporarilyClosed').length;if(closed)tags.append(el('span','폐업 '+closed+'곳','tag operating-status'));if(paused)tags.append(el('span','휴업 '+paused+'곳','tag operating-status'));}
   }
   if(privateView&&isWish(place))tags.append(el('span','위시','type-tag'));
   content.append(tags);

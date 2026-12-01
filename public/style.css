@@ -581,8 +581,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   padding: 3px 8px;
   border-radius: 999px;
   font-size: 12px;
+  font-weight: 600;
   line-height: 1.4;
 }
+.row-tags :is(.tag,.type-tag,.visit-count):not(.status-chip) { border: 1px solid transparent; }
 .status-chip .line-icon { width: 14px; height: 14px; }
 
 #collectionsPanel > .archive-grid { grid-auto-rows: 1fr; }
