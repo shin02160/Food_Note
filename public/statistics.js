@@ -106,7 +106,7 @@ export const operatingLabels=Object.freeze({open:'영업 중',temporarilyClosed:
 export const usageLabels=Object.freeze({onsite:'매장 방문',takeout:'포장',delivery:'배달',online:'온라인 구매',unknown:'미확인'});
 export const isShopping=p=>shoppingTypes.includes(placeTypeOf(p));
 export function placeStatus(p,today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'})){return p.plannedDate&&p.plannedDate>=today?'방문 예정':p.visitCount>0?'방문 완료':'가고 싶어요';}
-export const isWish=p=>!!p.wishlist||p.visitCount===0||placeStatus(p)==='방문 예정';
+export const isWish=p=>p.wishlist===true;
 export function groupPlaces(records,masters=[],wishes=[],extras=[]){const grouped=groupRestaurants(records),map=new Map(grouped.map(x=>[x.id,x]));for(const p of masters){const g=map.get(p.id);const visits=g?.visits??[],photos=[...(g?.photos??[]),...extras.filter(x=>x.shopId===p.id)];map.set(p.id,{...p,...g,id:p.id,placeType:placeTypeOf(p),wishlist:p.wishlist,plannedDate:p.plannedDate,interest:p.interest,reference:p.reference,travelIds:p.travelIds,checklistIds:p.checklistIds,visitCount:visits.length,visits,photos,cover:p.cover??photos[0],wishes:wishes.filter(x=>x.shopId===p.id),date:g?.date??'',firstDate:g?.firstDate??'',revisit:p.revisit});}return [...map.values()].map(p=>({...p,placeType:placeTypeOf(p),status:placeStatus(p),cover:p.cover??p.photos?.[0],wishes:p.wishes??[]})).sort((a,b)=>b.date.localeCompare(a.date)||a.name.localeCompare(b.name,'ko'));}
 
 // Group only by explicit Notion relation. Unlinked places remain distinct.
@@ -118,7 +118,7 @@ const searchText=value=>norm(value).normalize('NFKC').toLowerCase();
 export function searchPlace(place,query){
   const terms=searchText(query).split(/\s+/).filter(Boolean);
   if(!terms.length)return {matches:true,visits:[]};
-  const placeText=searchText([place.name,place.brandName,place.region,place.area,place.type,place.placeType,place.interest,...(place.wishes??[]).map(wish=>wish.name)].join(' '));
+  const placeText=searchText([place.name,place.brandName,place.region,place.area,place.address,place.type,place.placeType,place.interest,...(place.wishes??[]).map(wish=>wish.name)].join(' '));
   const visits=(place.visits??[]).filter(visit=>{
     const visitText=searchText([visit.menu,visit.purchases,visit.review].join(' '));
     return terms.every(term=>placeText.includes(term)||visitText.includes(term))&&terms.some(term=>visitText.includes(term));

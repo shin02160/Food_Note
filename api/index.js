@@ -53,10 +53,10 @@ function operatingFields(properties){
 export function normalize(page){const p=page.properties??{},usageModeRaw=selectName(p['이용 방식']);return {id:page.id,usageModeRaw,usageMode:optionValue(usageLabels,usageModeRaw),usageModeFieldPresent:Object.hasOwn(p,'이용 방식'),shopId:p['식당']?.relation?.[0]?.id??'',name:txt(p['상호명']),date:p['방문 날짜']?.date?.start?.slice(0,10)??'',region:p['지역']?.select?.name??'',area:txt(p['세부 지역']),type:p['음식 종류']?.select?.name??'',menu:txt(p['주문 메뉴']),menuCategories:(p['메뉴 카테고리']?.multi_select??[]).map(x=>x.name),purchases:txt(p['구매품']),purchaseCategories:(p['구매 카테고리']?.multi_select??[]).map(x=>x.name),placeTypeRaw:selectName(p['장소 유형']),placeType:selectName(p['장소 유형'])??'',placeTypeFieldPresent:Object.hasOwn(p,'장소 유형'),review:txt(p['간단 후기']),revisit:p['재방문 의사']?.select?.name??'',address:txt(p['주소']),naverMap:safeMap(p['네이버 지도']?.url,['map.naver.com','naver.me']),naverPlace:naverPlaceUrl(p['네이버 지도']?.url),googleMap:safeMap(p['Google Maps']?.url,['www.google.com','maps.google.com','maps.app.goo.gl']),photos:(p['사진']?.files??[]).map((f,i)=>({index:i,name:f.name??'',url:f.file?.url??f.external?.url??''})).filter(f=>f.url.startsWith('https://'))};}
 async function notion(path,body){const r=await fetch('https://api.notion.com/v1/'+path,{method:'POST',headers:{Authorization:`Bearer ${process.env.NOTION_TOKEN}`,'Notion-Version':'2025-09-03','Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error(`Notion 조회 실패 (${r.status})`);return r.json();}
 async function queryAll(ds,sorts){let cursor,all=[];do{const p=await notion(`data_sources/${ds}/query`,{page_size:100,...(sorts?{sorts}:{}),...(cursor?{start_cursor:cursor}:{})});all.push(...p.results.filter(x=>x.object==='page'&&!x.archived&&!x.in_trash));cursor=p.has_more?p.next_cursor:null;}while(cursor);return all;}
-export function joinVisits(visits,masters){const shops=new Map(masters.map(p=>[p.id,normalize(p)]));return visits.map(p=>{const v=normalize(p),m=shops.get(v.shopId);if((p.properties?.['식당']?.relation??[]).length!==1||!m)throw Error('Notion 조회 실패: 방문 이력의 식당 연결을 확인하세요.');return {...v,name:m.name,region:m.region,area:m.area,type:m.type,address:m.address,naverMap:m.naverMap,naverPlace:m.naverPlace,googleMap:m.googleMap,shopRevisit:m.revisit,placeType:m.placeType,placeTypeRaw:m.placeTypeRaw,placeTypeFieldPresent:m.placeTypeFieldPresent};});}
+export function joinVisits(visits,masters){const shops=new Map(masters.map(p=>[p.id,normalize(p)]));return visits.map(p=>{const v=normalize(p),m=shops.get(v.shopId);if((p.properties?.['식당']?.relation??[]).length!==1||!m)throw Error('Notion 조회 실패: 방문 이력의 식당 연결을 확인하세요.');const snapshot={name:v.name,region:v.region,area:v.area,type:v.type,placeType:v.placeType};return {...v,snapshot,name:m.name,region:m.region,area:m.area,type:m.type,address:m.address,naverMap:m.naverMap,naverPlace:m.naverPlace,googleMap:m.googleMap,shopRevisit:m.revisit,placeType:m.placeType,placeTypeRaw:m.placeTypeRaw,placeTypeFieldPresent:m.placeTypeFieldPresent};});}
 const relation=(p,k)=>(p[k]?.relation??[]).map(x=>x.id);
 const https=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:''}catch{return ''}};
-export function normalizePlace(page){const p=page.properties??{},m=normalize(page);return {...m,...operatingFields(p),shopId:page.id,wishlist:!!p['위시리스트']?.checkbox,plannedDate:p['방문 예정일']?.date?.start?.slice(0,10)??'',interest:txt(p['추천·관심 정보']),reference:https(p['참고 링크']?.url),travelIds:relation(p,'여행 계획'),checklistIds:relation(p,'여행 체크리스트'),visitCount:p['방문 이력']?.relation?.length??0};}
+export function normalizePlace(page){const p=page.properties??{},m=normalize(page);return {...m,...operatingFields(p),shopId:page.id,registeredAt:page.created_time??'',wishlist:!!p['위시리스트']?.checkbox,plannedDate:p['방문 예정일']?.date?.start?.slice(0,10)??'',interest:txt(p['추천·관심 정보']),reference:https(p['참고 링크']?.url),travelIds:relation(p,'여행 계획'),checklistIds:relation(p,'여행 체크리스트'),visitCount:p['방문 이력']?.relation?.length??0};}
 export function normalizeBrand(page){const p=page.properties??{};return {id:page.id,name:txt(p['브랜드명']),placeIds:relation(p,'지점')};}
 export function attachBrands(places,records,brandPages){const byPlace=new Map(),conflicts=new Set();for(const b of brandPages.map(normalizeBrand)){if(!b.name)continue;for(const id of b.placeIds){if(byPlace.has(id)&&byPlace.get(id).id!==b.id)conflicts.add(id);else byPlace.set(id,b);}}for(const id of conflicts)byPlace.delete(id);for(const p of [...places,...records]){const b=byPlace.get(p.shopId||p.id);if(b){p.brandId=b.id;p.brandName=b.name;}}return conflicts.size;}
 export function normalizeWish(page){const p=page.properties??{};return {id:page.id,shopId:relation(p,'장소')[0]??'',name:txt(p['아이템명']),kind:p['유형']?.select?.name??'',status:p['상태']?.select?.name??'',note:txt(p['메모']),reference:https(p['참고 링크']?.url),travelIds:relation(p,'여행 계획'),checklistIds:relation(p,'여행 체크리스트'),photos:(p['상품 사진']?.files??[]).map(f=>({url:https(f.file?.url??f.external?.url),name:f.name??''})).filter(f=>f.url)};}
@@ -82,7 +82,7 @@ async function archive(includePrivate){
   const linked=[],unlinked=[];
   for(const page of visits){
     const relation=page.properties?.['식당']?.relation??[];
-    (relation.length===1&&masterIds.has(relation[0].id)?linked:unlinked).push(page);
+    (relation.length===1&&!page.properties?.['식당']?.has_more&&masterIds.has(relation[0].id)?linked:unlinked).push(page);
   }
   if(unlinked.length)warnings.push('장소에 연결되지 않은 방문은 방문 이력의 정보로 표시합니다.');
   const rows=[...joinVisits(linked,masters),...unlinked.map(page=>({...normalize(page),shopId:'',shopRevisit:''}))];
@@ -99,7 +99,11 @@ async function archive(includePrivate){
   });
   const extraPhotos=resolvePhotos(photoPages,rows,places);
   if(attachBrands(places,rows,brands))warnings.push('중복 브랜드 관계가 있는 지점은 지점별로 표시합니다.');
-  const records=includePrivate?rows:rows.map(({review,...record})=>record);
+  const visitPages=new Map(visits.map(page=>[page.id,page]));
+  const records=includePrivate?rows.map(record=>{
+    const properties=visitPages.get(record.id)?.properties??{};
+    return {...record,tripIds:relation(properties,'여행 기록'),diaryIds:relation(properties,'일상 기록')};
+  }):rows.map(({review,...record})=>record);
   return {records,places,authenticated:includePrivate,privateEnabled:privateEnabled(),wishes:wishes.map(normalizeWish),extraPhotos,partial,warnings,warning:warnings.join(" · ")};
 }
 function authorized(req){const raw=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('food_session='))?.slice(13)||'';const [exp,sig]=raw.split('.');return !!sig&&Number(exp)>Date.now()&&safeEqual(sig,sign(exp));}
