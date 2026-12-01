@@ -1,5 +1,6 @@
 import {normalizeCategory,restaurantRegion,groupRegionCards,summarize,periodRecords,galleryEntries,favoriteShops,groupPlaces,isWish,isShopping,groupBrands,brandSummary,searchPlace,rankStatPlaces,placeCategory,operatingLabels,usageLabels,isOverseasRegion} from './statistics.js';
 const $=id=>document.getElementById(id);const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+(()=>{const root=document.documentElement;const btn=document.getElementById('themeToggle');const ICONS={light:'☀️',dark:'🌙'};function applyTheme(t){if(t==='dark')root.setAttribute('data-theme','dark');else if(t==='light')root.setAttribute('data-theme','light');else root.removeAttribute('data-theme');if(btn)btn.textContent=t==='dark'?ICONS.light:ICONS.dark;btn&&(btn.title=t==='dark'?'라이트 모드 전환':'다크 모드 전환');}let saved;try{saved=localStorage.getItem('theme');}catch(e){}applyTheme(saved||'');if(btn)btn.addEventListener('click',()=>{const cur=root.getAttribute('data-theme');const next=cur==='dark'?'light':'dark';try{localStorage.setItem('theme',next);}catch(e){}applyTheme(next);});})();
 let lastCompleteAt=null;
 let openWishlistAfterLogin=false;
 let loginOrigin=null;

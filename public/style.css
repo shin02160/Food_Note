@@ -388,3 +388,105 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   border-top: 0;
   border-bottom: 1px solid var(--line);
 }
+
+/* 테마 토글 버튼 */
+#themeToggle{font-size:18px;padding:6px 10px;border-radius:20px;line-height:1;min-width:36px}
+
+/* ============================================
+   DARK MODE — Place Notes v2.1
+   모든 색상 토큰 + 카테고리 색상 재정의
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    /* 기본 팔레트 — 보라 계열 다크 */
+    --paper: #16131C;   /* 최외곽 배경: 짙은 보라-검정 */
+    --ink:   #EDE8F5;   /* 본문 텍스트: 연보라 흰색 */
+    --muted: #9890A8;   /* 보조 텍스트: 중간 보라-회 */
+    --line:  #2E2840;   /* 경계선: 보라빛 어두운 선 */
+    --green: #BBA8DC;   /* 액센트(보라): 밝은 라벤더 */
+    --cream: #231E30;   /* 서피스: 카드보다 살짝 밝은 보라 */
+    --white: #1E1929;   /* 카드 배경: 보라 계열 어두운 색 */
+    --rose:  #3A2535;
+    --pink:  #3A2535;
+    --lavender: #2A2240;
+  }
+
+  :root:not([data-theme="light"]) .cat-korean  { --cat-bg:#3A2630; --cat-fg:#E8A5BB }
+  :root:not([data-theme="light"]) .cat-chinese { --cat-bg:#3A2520; --cat-fg:#E8A490 }
+  :root:not([data-theme="light"]) .cat-japanese{ --cat-bg:#3A3020; --cat-fg:#E8C87A }
+  :root:not([data-theme="light"]) .cat-western { --cat-bg:#202E3A; --cat-fg:#8BB5D8 }
+  :root:not([data-theme="light"]) .cat-cafe    { --cat-bg:#2A2038; --cat-fg:#C8A8E8 }
+  :root:not([data-theme="light"]) .cat-bakery  { --cat-bg:#3A2F20; --cat-fg:#E8C898 }
+  :root:not([data-theme="light"]) .cat-dessert { --cat-bg:#3A2030; --cat-fg:#E8A8C8 }
+  :root:not([data-theme="light"]) .cat-other   { --cat-bg:#202E28; --cat-fg:#88C8A0 }
+  :root:not([data-theme="light"]) .cat-shopping{ --cat-bg:#202E28; --cat-fg:#88C8A0 }
+
+  :root:not([data-theme="light"]) body { background: var(--paper); color: var(--ink) }  :root:not([data-theme="light"]) header { background: var(--paper) }
+  :root:not([data-theme="light"]) .detail-top { background: #16131CF5 }
+  :root:not([data-theme="light"]) .detail-active { background: var(--paper) }
+
+  :root:not([data-theme="light"]) .card,
+  :root:not([data-theme="light"]) .list .card,
+  :root:not([data-theme="light"]) .list .card:nth-child(even) { background: var(--white); border-color: var(--line) }
+  :root:not([data-theme="light"]) .record-link:hover,
+  :root:not([data-theme="light"]) .gallery-tile:hover { background: #2A2240 }
+
+  :root:not([data-theme="light"]) .stat { background: rgba(255,255,255,0.06) }
+  :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+1) { background: #2A2240 }
+  :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+2) { background: #37253A }
+  :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+3) { background: #1E2E32 }
+  :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+4) { background: #332E1C }
+
+  :root:not([data-theme="light"]) .bar-track { background: #2A2340 }
+  :root:not([data-theme="light"]) .bar-fill.pastel-0 { background: #8B72B8 }
+  :root:not([data-theme="light"]) .bar-fill.pastel-1 { background: #B07888 }
+  :root:not([data-theme="light"]) .bar-fill.pastel-2 { background: #609880 }
+  :root:not([data-theme="light"]) .bar-fill.pastel-3 { background: #6090A8 }
+  :root:not([data-theme="light"]) .bar-fill.pastel-4 { background: #A08848 }
+  :root:not([data-theme="light"]) .bar-fill.pastel-5 { background: #A07878 }
+
+  :root:not([data-theme="light"]) .empty-state { background: rgba(255,255,255,0.03); border-color: #352F3C }
+  :root:not([data-theme="light"]) .empty-state .line-icon { color: #9B82B3 }
+
+  :root:not([data-theme="light"]) button { background: var(--white); border-color: var(--line); color: var(--ink) }
+  :root:not([data-theme="light"]) input,
+  :root:not([data-theme="light"]) select { background: var(--white); border-color: var(--line); color: var(--ink) }
+  :root:not([data-theme="light"]) .primary { background: #765C8E; color: #fff; border-color: #765C8E }
+  :root:not([data-theme="light"]) dialog,
+  :root:not([data-theme="light"]) .panel { background: var(--white); border-color: var(--line); color: var(--ink) }
+  :root:not([data-theme="light"]) dialog::backdrop { background: rgb(10 8 14 / 65%) }
+
+  :root:not([data-theme="light"]) .tabs { background: #1A1626; border-color: var(--line) }
+  :root:not([data-theme="light"]) .tabs button[aria-pressed=false] { color: var(--muted) }
+  :root:not([data-theme="light"]) .tabs button[aria-pressed=true] { background: var(--cream); color: var(--green) }
+  :root:not([data-theme="light"]) .kind-chip { background: var(--white); border-color: var(--line) }
+  :root:not([data-theme="light"]) .kind-chip[aria-pressed=true] { background: #3A2E50; color: #C8B0E8; border-color: #6A508A }
+
+  :root:not([data-theme="light"]) .chart-panel { background: var(--white); border-color: var(--line) }
+  :root:not([data-theme="light"]) .detail-section { background: var(--white); border-color: var(--line) }
+  :root:not([data-theme="light"]) .visit-body,
+  :root:not([data-theme="light"]) .photo-empty { background: var(--paper) }
+
+  :root:not([data-theme="light"]) .gallery-tile { border-color: var(--line) }
+  :root:not([data-theme="light"]) .brand-branch { background: var(--white); border-color: var(--line) }
+  :root:not([data-theme="light"]) button:focus-visible,
+  :root:not([data-theme="light"]) input:focus-visible,
+  :root:not([data-theme="light"]) select:focus-visible,
+  :root:not([data-theme="light"]) a:focus-visible { outline-color: #B39DCC }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #16131C;
+  --ink:   #EDE8F5;
+  --muted: #9890A8;
+  --line:  #2E2840;
+  --green: #BBA8DC;
+  --cream: #231E30;
+  --white: #1E1929;
+  --rose:  #3A2535;
+  --pink:  #3A2535;
+  --lavender: #2A2240;
+}
