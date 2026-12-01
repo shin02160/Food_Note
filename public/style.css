@@ -381,6 +381,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 #login h2 { margin-top: 0; }
 .login-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .login-actions button { min-height: 44px; }
-@media (max-width: 600px) {
-  #recordsPanel > #stats { margin: 4px 0 14px; }
+#expandSearch { min-height: 44px; margin-bottom: 12px; }
+.place-interest:has(+ .detail-fields) {
+  margin: 0 0 14px;
+  padding: 0 0 12px;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
 }
