@@ -429,6 +429,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   :root:not([data-theme="light"]) .record-link:hover,
   :root:not([data-theme="light"]) .gallery-tile:hover { background: #2A2240 }
 
+  :root:not([data-theme="light"]) .stat { background: rgba(255,255,255,0.06) }
+  :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+1) { background: #2A2240 }
   :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+2) { background: #37253A }
   :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+3) { background: #1E2E32 }
   :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+4) { background: #332E1C }
@@ -452,8 +454,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   :root:not([data-theme="light"]) .panel { background: var(--white); border-color: var(--line); color: var(--ink) }
   :root:not([data-theme="light"]) dialog::backdrop { background: rgb(10 8 14 / 65%) }
 
+  :root:not([data-theme="light"]) .tabs { background: #1A1626; border-color: var(--line) }
   :root:not([data-theme="light"]) .tabs button[aria-pressed=false] { color: var(--muted) }
   :root:not([data-theme="light"]) .tabs button[aria-pressed=true] { background: var(--cream); color: var(--green) }
+  :root:not([data-theme="light"]) .kind-chip { background: var(--white); border-color: var(--line) }
+  :root:not([data-theme="light"]) .kind-chip[aria-pressed=true] { background: #3A2E50; color: #C8B0E8; border-color: #6A508A }
 
   :root:not([data-theme="light"]) .chart-panel { background: var(--white); border-color: var(--line) }
   :root:not([data-theme="light"]) .detail-section { background: var(--white); border-color: var(--line) }
