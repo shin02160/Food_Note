@@ -409,10 +409,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     --lavender: #2A2240;
   }
 
-<<<<<<< HEAD
-=======
-  /* 카테고리 색상 — 어두운 배경에 맞게 채도↓ 명도↑ */
->>>>>>> 84cf167 (style: 다크 모드 지원 추가 (Place Notes v2.1))
   :root:not([data-theme="light"]) .cat-korean  { --cat-bg:#3A2630; --cat-fg:#E8A5BB }
   :root:not([data-theme="light"]) .cat-chinese { --cat-bg:#3A2520; --cat-fg:#E8A490 }
   :root:not([data-theme="light"]) .cat-japanese{ --cat-bg:#3A3020; --cat-fg:#E8C87A }
@@ -423,40 +419,20 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   :root:not([data-theme="light"]) .cat-other   { --cat-bg:#202E28; --cat-fg:#88C8A0 }
   :root:not([data-theme="light"]) .cat-shopping{ --cat-bg:#202E28; --cat-fg:#88C8A0 }
 
-<<<<<<< HEAD
-  :root:not([data-theme="light"]) body { background: var(--paper); color: var(--ink) }
-=======
-  /* 하드코딩 색상 오버라이드 */
-  :root:not([data-theme="light"]) body { background: var(--paper); color: var(--ink) }
-
->>>>>>> 84cf167 (style: 다크 모드 지원 추가 (Place Notes v2.1))
-  :root:not([data-theme="light"]) header { background: var(--paper) }
+  :root:not([data-theme="light"]) body { background: var(--paper); color: var(--ink) }  :root:not([data-theme="light"]) header { background: var(--paper) }
   :root:not([data-theme="light"]) .detail-top { background: #16131CF5 }
   :root:not([data-theme="light"]) .detail-active { background: var(--paper) }
 
-<<<<<<< HEAD
-=======
-  /* 카드 · 패널 */
->>>>>>> 84cf167 (style: 다크 모드 지원 추가 (Place Notes v2.1))
   :root:not([data-theme="light"]) .card,
   :root:not([data-theme="light"]) .list .card,
   :root:not([data-theme="light"]) .list .card:nth-child(even) { background: var(--white); border-color: var(--line) }
   :root:not([data-theme="light"]) .record-link:hover,
   :root:not([data-theme="light"]) .gallery-tile:hover { background: #2A2240 }
 
-<<<<<<< HEAD
-=======
-  /* 통계 타일 */
->>>>>>> 84cf167 (style: 다크 모드 지원 추가 (Place Notes v2.1))
-  :root:not([data-theme="light"]) .stat { background: #2A2340 }  /* 보라빛 타일 */
   :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+2) { background: #37253A }
   :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+3) { background: #1E2E32 }
   :root:not([data-theme="light"]) .summary-stats .stat:nth-child(4n+4) { background: #332E1C }
 
-<<<<<<< HEAD
-=======
-  /* 바 차트 */
->>>>>>> 84cf167 (style: 다크 모드 지원 추가 (Place Notes v2.1))
   :root:not([data-theme="light"]) .bar-track { background: #2A2340 }
   :root:not([data-theme="light"]) .bar-fill.pastel-0 { background: #8B72B8 }
   :root:not([data-theme="light"]) .bar-fill.pastel-1 { background: #B07888 }
@@ -465,18 +441,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   :root:not([data-theme="light"]) .bar-fill.pastel-4 { background: #A08848 }
   :root:not([data-theme="light"]) .bar-fill.pastel-5 { background: #A07878 }
 
-<<<<<<< HEAD
-=======
-  /* 태그·뱃지 */
->>>>>>> 84cf167 (style: 다크 모드 지원 추가 (Place Notes v2.1))
-  :root:not([data-theme="light"]) .tag { background: #3A2630; color: #E8A5BB }
   :root:not([data-theme="light"]) .empty-state { background: rgba(255,255,255,0.03); border-color: #352F3C }
   :root:not([data-theme="light"]) .empty-state .line-icon { color: #9B82B3 }
 
-<<<<<<< HEAD
-=======
-  /* 폼·다이얼로그 */
->>>>>>> 84cf167 (style: 다크 모드 지원 추가 (Place Notes v2.1))
   :root:not([data-theme="light"]) button { background: var(--white); border-color: var(--line); color: var(--ink) }
   :root:not([data-theme="light"]) input,
   :root:not([data-theme="light"]) select { background: var(--white); border-color: var(--line); color: var(--ink) }
@@ -485,46 +452,22 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   :root:not([data-theme="light"]) .panel { background: var(--white); border-color: var(--line); color: var(--ink) }
   :root:not([data-theme="light"]) dialog::backdrop { background: rgb(10 8 14 / 65%) }
 
-<<<<<<< HEAD
-=======
-  /* 하단 탭바 */
->>>>>>> 84cf167 (style: 다크 모드 지원 추가 (Place Notes v2.1))
-  :root:not([data-theme="light"]) .tabs { background: var(--white); border-color: var(--line) }
   :root:not([data-theme="light"]) .tabs button[aria-pressed=false] { color: var(--muted) }
   :root:not([data-theme="light"]) .tabs button[aria-pressed=true] { background: var(--cream); color: var(--green) }
 
-<<<<<<< HEAD
-=======
-  /* 차트 패널 */
->>>>>>> 84cf167 (style: 다크 모드 지원 추가 (Place Notes v2.1))
   :root:not([data-theme="light"]) .chart-panel { background: var(--white); border-color: var(--line) }
   :root:not([data-theme="light"]) .detail-section { background: var(--white); border-color: var(--line) }
   :root:not([data-theme="light"]) .visit-body,
   :root:not([data-theme="light"]) .photo-empty { background: var(--paper) }
 
-<<<<<<< HEAD
   :root:not([data-theme="light"]) .gallery-tile { border-color: var(--line) }
   :root:not([data-theme="light"]) .brand-branch { background: var(--white); border-color: var(--line) }
-
-=======
-  /* 갤러리 */
-  :root:not([data-theme="light"]) .gallery-tile { border-color: var(--line) }
-
-  /* 브랜드 지점 카드 */
-  :root:not([data-theme="light"]) .brand-branch { background: var(--white); border-color: var(--line) }
-
-  /* 포커스 링 */
->>>>>>> 84cf167 (style: 다크 모드 지원 추가 (Place Notes v2.1))
   :root:not([data-theme="light"]) button:focus-visible,
   :root:not([data-theme="light"]) input:focus-visible,
   :root:not([data-theme="light"]) select:focus-visible,
   :root:not([data-theme="light"]) a:focus-visible { outline-color: #B39DCC }
 }
 
-<<<<<<< HEAD
-=======
-/* 명시적 다크 테마 선택 시 (토글 버튼 등) */
->>>>>>> 84cf167 (style: 다크 모드 지원 추가 (Place Notes v2.1))
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #16131C;
