@@ -607,3 +607,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   font-size: 12px;
 }
 .collection-media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.visit-history-tags {
+  gap: 6px;
+  margin-block: 8px 12px;
+}
+.visit-history-tags .type-tag { overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  html { overflow: hidden; overscroll-behavior: none; }
+  #appScroll { overscroll-behavior-y: contain; }
+}
