@@ -609,10 +609,20 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .collection-media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .visit-history-tags {
-  gap: 6px;
-  margin-block: 8px 12px;
+  gap: 8px;
+  margin-block: 10px 14px;
 }
-.visit-history-tags .type-tag { overflow-wrap: anywhere; }
+.visit-history-tags > :is(.type-tag,.status-chip) {
+  min-height: 28px;
+  padding: 4px 9px;
+  margin: 0;
+  max-width: 100%;
+}
+.visit-history-tags > .type-tag {
+  display: inline-block;
+  overflow-wrap: anywhere;
+}
+.visit-history-tags > .status-chip .line-icon { flex: none; }
 @media (max-width: 767px) {
   html { overflow: hidden; overscroll-behavior: none; }
   #appScroll { overscroll-behavior-y: contain; }
